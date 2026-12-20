@@ -1,18 +1,18 @@
 /*
  * PBEfocus brand layer -- one accent color per site, one shared look.
  *
- * SOURCE OF TRUTH: pbefocus.com/brand.css. quiz.pbefocus.com and
- * karaoke.pbefocus.com each carry a vendored copy at assets/css/brand.css
+ * SOURCE OF TRUTH: pbefocus.com/brand.css. quiz.pbefocus.com,
+ * karaoke.pbefocus.com and coach.pbefocus.com each carry a vendored copy at assets/css/brand.css
  * (offline-safe, same-origin). Edit it HERE, then run `node scripts/sync-brand.mjs`
  * from this repo to copy it to the sibling checkouts; `--check` reports drift.
  *
- * How it works: each page sets <html data-site="pbefocus|quiz|karaoke|scores">.
+ * How it works: each page sets <html data-site="pbefocus|quiz|karaoke|coach|scores">.
  * The existing stylesheets are written in terms of --teal / --teal-dark / --navy /
  * --teal-soft / --teal-wash / --line, so re-pointing those tokens per site re-themes
  * the whole page without touching the layout CSS. Everything else here is the small
  * "you are here" layer: accent bar, header badge, nav dots, tinted hero, button fills.
  *
- * Accent hues (light / dark): quiz ruby, karaoke leaf green, score keeper royal blue;
+ * Accent hues (light / dark): quiz ruby, karaoke leaf green, coach amber, score keeper royal blue;
  * pbefocus.com keeps the family teal. Status colors (error red, "correct" green) are
  * NOT touched -- always pair them with an icon or text, never hue alone.
  */
@@ -32,6 +32,12 @@ html[data-site="karaoke"], [data-tool="karaoke"] {
   --teal-soft: #e3efd2; --teal-wash: #f3f8ea; --line: #c3d8a6;
   --brand-bar: #4a7c10; --brand-dot: #4a7c10;
   --brand-fill: #3b6409; --brand-fill-hover: #284506;
+}
+html[data-site="coach"], [data-tool="coach"] {
+  --teal: #a85500; --teal-dark: #8a4500; --navy: #5c2e00;
+  --teal-soft: #fbe6cc; --teal-wash: #fef6ec; --line: #e8c9a0;
+  --brand-bar: #a85500; --brand-dot: #a85500;
+  --brand-fill: #8a4500; --brand-fill-hover: #5c2e00;
 }
 html[data-site="scores"], [data-tool="scores"] {
   --teal: #3447c9; --teal-dark: #2a3aa3; --navy: #1c2873;
@@ -54,6 +60,12 @@ html[data-site="scores"], [data-tool="scores"] {
     --teal-soft: #1b2a0c; --teal-wash: #131f08; --line: #3d5424;
     --brand-bar: #84b82c; --brand-dot: #a3d94a;
     --brand-fill: #4a7c10; --brand-fill-hover: #3b6409;
+  }
+  html[data-site="coach"], [data-tool="coach"] {
+    --teal: #ffb35c; --teal-dark: #e8923a; --navy: #b86a1a;
+    --teal-soft: #2e1c0a; --teal-wash: #21140a; --line: #5a3b1c;
+    --brand-bar: #e8923a; --brand-dot: #ffb35c;
+    --brand-fill: #9a4d00; --brand-fill-hover: #b35f0a;
   }
   html[data-site="scores"], [data-tool="scores"] {
     --teal: #8c9dff; --teal-dark: #6a80ff; --navy: #4a5fd6;
@@ -154,11 +166,13 @@ html[data-site] .site-header {
 [data-site-id="pbefocus"] { --dot: #0f6370; }
 [data-site-id="quiz"]     { --dot: #a3123a; }
 [data-site-id="karaoke"]  { --dot: #4a7c10; }
+[data-site-id="coach"]    { --dot: #a85500; }
 [data-site-id="scores"]   { --dot: #3447c9; }
 @media (prefers-color-scheme: dark) {
   [data-site-id="pbefocus"] { --dot: #63c7cf; }
   [data-site-id="quiz"]     { --dot: #ff8fab; }
   [data-site-id="karaoke"]  { --dot: #a3d94a; }
+  [data-site-id="coach"]    { --dot: #ffb35c; }
   [data-site-id="scores"]   { --dot: #8c9dff; }
 }
 
