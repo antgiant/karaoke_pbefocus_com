@@ -64,6 +64,8 @@ import {
   readWordsAtPath as readWordsFromGoogleDrive,
 } from "./offline/googledrive-library.js";
 import { ensureWordsLoaded } from "./offline/words-loader.js";
+import { currentSeason, seasonPeople, bookNames, selectionForBlocks, refreshSelection, sameSelection, blockNamesFor } from "./shared-blocks.js";
+import { blocksOf } from "./teams/model.js";
 
 // AI_TODO.md item 7 (offline support): registers the app-shell service
 // worker (assets/js/../../sw.js at the repo root, so its default scope
@@ -572,7 +574,18 @@ function initSelectionUi(manifest, manifestUrl) {
     });
   }
 
+  // Set while the shared blocks fill in the selection, so only a hand change stops a playlist
+  // following its blocks
+  let applyingBlocks = false;
+
   function rerender() {
+    if (!applyingBlocks) {
+      const record = findPlaylist(playlists, activePlaylistId);
+      if (record?.blockIds?.length) {
+        delete record.blockIds;
+        renderBlockPicker();
+      }
+    }
     syncMixToSelection(mix, manifest, selected);
     renderStyleOptions(manifest, mix); // take counts are scoped to the current selection, so re-derive on every selection change
     persistActivePlaylist();
@@ -608,6 +621,117 @@ function initSelectionUi(manifest, manifestUrl) {
   renderBookTree(manifest, selected, verseSelections, rerender, practiceHistory);
   renderSummary(selected, manifest, verseSelections);
 
+  // --- Blocks and teams shared with the other PBEfocus.com sites ---
+  // A playlist can follow a block, or a person's blocks; its songs then follow the blocks when they
+  // change on any site. The shared code and the Yjs build load after the page is up.
+  const blockPick = document.getElementById("blockPick");
+  const blockStatus = document.getElementById("blockStatus");
+  const shared = { teams: null, state: null, settled: false, seasons: [], names: new Map(), failed: false };
+  const librarySections = () => buildBookTree(manifest).flatMap((b) => b.chapters);
+
+  function renderBlockPicker() {
+    const record = findPlaylist(playlists, activePlaylistId);
+    const season = currentSeason(shared.state, shared.seasons);
+    const blocks = season ? blocksOf(shared.state, season.id) : [];
+    const people = seasonPeople(shared.state, season);
+    blockPick.replaceChildren(new Option(blocks.length ? "Pick a block or person…" : "No blocks yet", ""));
+    if (people.length) {
+      const group = document.createElement("optgroup");
+      group.label = "People";
+      for (const p of people) group.append(new Option(p.label, `person:${p.key}`));
+      blockPick.append(group);
+    }
+    if (blocks.length) {
+      const group = document.createElement("optgroup");
+      group.label = "Blocks";
+      for (const b of blocks) group.append(new Option(b.name, `block:${b.id}`));
+      blockPick.append(group);
+    }
+    blockPick.disabled = !blocks.length;
+    document.querySelectorAll("[data-block-builder]").forEach((b) => {
+      b.disabled = !shared.teams;
+    });
+    const following = blockNamesFor(shared.state, record?.blockIds);
+    blockStatus.textContent = shared.failed
+      ? "Blocks couldn't load. Pick chapters below."
+      : following.length
+        ? `This playlist follows ${following.join(" and ")}.`
+        : "";
+  }
+
+  function applyBlockSelection(next, blockIds) {
+    const record = findPlaylist(playlists, activePlaylistId);
+    record.blockIds = blockIds;
+    selected.clear();
+    for (const key of next.keys) selected.add(key);
+    verseSelections.clear();
+    for (const [key, verses] of Object.entries(next.verses)) verseSelections.set(key, new Set(verses));
+    applyingBlocks = true;
+    try {
+      rerender();
+    } finally {
+      applyingBlocks = false;
+    }
+    renderBlockPicker();
+  }
+
+  blockPick.addEventListener("change", () => {
+    const [kind, id] = [blockPick.value.slice(0, blockPick.value.indexOf(":")), blockPick.value.slice(blockPick.value.indexOf(":") + 1)];
+    blockPick.value = "";
+    if (!kind) return;
+    const season = currentSeason(shared.state, shared.seasons);
+    const blockIds = kind === "person" ? seasonPeople(shared.state, season).find((p) => p.key === id)?.blockIds || [] : [id];
+    const next = selectionForBlocks(shared.state, blockIds, librarySections(), shared.names);
+    if (!next.keys.length) {
+      blockStatus.textContent = "This library has no songs for those chapters yet.";
+      return;
+    }
+    applyBlockSelection(next, blockIds);
+  });
+
+  // The playlist in use takes its blocks' new songs; a hand change is never undone
+  function onSharedChange(state, settled) {
+    shared.state = state;
+    shared.settled = settled;
+    const record = findPlaylist(playlists, activePlaylistId);
+    const next = refreshSelection(record?.blockIds, state, librarySections(), shared.names, { settled });
+    const now = { keys: [...selected], verses: serializeVerseSelections(verseSelections) };
+    if (next && !sameSelection(next, now)) applyBlockSelection(next, record.blockIds);
+    else renderBlockPicker();
+  }
+
+  document.querySelectorAll("[data-block-builder]").forEach((button) =>
+    button.addEventListener("click", async () => {
+      if (!shared.teams) return;
+      const { openBlocksBuilder, openTeamBuilder } = await import("./teams/builders.js");
+      const open = button.dataset.blockBuilder === "blocks" ? openBlocksBuilder : openTeamBuilder;
+      open({ teams: shared.teams, seasons: shared.seasons });
+    })
+  );
+
+  renderBlockPicker();
+  (async () => {
+    try {
+      if (!globalThis.Y?.Doc) {
+        await new Promise((resolve, reject) => {
+          const script = document.createElement("script");
+          script.src = "assets/vendor/yjs-bundle.min.js";
+          script.onload = resolve;
+          script.onerror = reject;
+          document.head.append(script);
+        });
+      }
+      const [{ connectTeams }, { SEASONS }] = await Promise.all([import("./teams/client.js"), import("./teams/seasons.js")]);
+      shared.seasons = SEASONS;
+      shared.names = bookNames(SEASONS);
+      shared.teams = connectTeams();
+      shared.teams.subscribe((state, status) => onSharedChange(state, status !== "connecting"));
+    } catch {
+      shared.failed = true;
+      renderBlockPicker();
+    }
+  })();
+
   // --- Playlist switcher: create / rename / duplicate / delete / select active ---
   const playlistSelect = document.getElementById("playlistSelect");
 
@@ -635,6 +759,9 @@ function initSelectionUi(manifest, manifestUrl) {
     renderMixEditorIfOpen();
     renderControlsScopeSongOptions();
     syncControlsPanelFromState();
+    // A playlist that follows blocks catches up with any change made while another was in use
+    if (shared.state) onSharedChange(shared.state, shared.settled);
+    else renderBlockPicker();
     persistActivePlaylist(); // record the new activePlaylistId itself
   }
 

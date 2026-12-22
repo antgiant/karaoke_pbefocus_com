@@ -1,0 +1,22 @@
+/* The Blocks and Team builders. Colors come from the site's brand.css. */
+.pbe-builder { max-width: min(760px, calc(100vw - 24px)); width: 100%; border: 1px solid var(--line, #ccc); border-radius: 12px; padding: 0; }
+.pbe-builder::backdrop { background: rgb(0 0 0 / 0.4); }
+.pbe-builder h2 { margin: 0; padding: 16px 20px; border-bottom: 1px solid var(--line, #ccc); font-size: 1.25rem; }
+.pbe-builder h3 { margin: 16px 0 6px; font-size: 1rem; }
+.pbe-builder-body { padding: 16px 20px 20px; display: flex; flex-direction: column; gap: 10px; }
+.pbe-builder-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.pbe-builder-hint { margin: 0; font-size: 0.875rem; font-weight: 400; color: inherit; opacity: 0.8; }
+.pbe-builder-count { width: 5em; }
+.pbe-builder-blocks, .pbe-builder-members { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.pbe-builder-block { border: 1px solid var(--line, #ccc); border-radius: 10px; padding: 10px 12px; background: var(--teal-wash, transparent); }
+.pbe-builder-block ul { margin: 8px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.pbe-builder-range, .pbe-builder-member { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.pbe-builder-range > span:first-child { min-width: 9em; font-weight: 600; }
+.pbe-builder-total { font-size: 0.875rem; }
+.pbe-builder button, .pbe-builder select, .pbe-builder input { min-height: 40px; font: inherit; }
+.pbe-builder-link { background: none; border: none; text-decoration: underline; color: var(--teal-dark, inherit); cursor: pointer; padding: 0 4px; }
+.pbe-builder-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-top: 8px; }
+.pbe-builder-primary { background: var(--brand-fill, #333); color: #fff; border: none; border-radius: 8px; padding: 0 18px; }
+.pbe-builder-primary:hover { background: var(--brand-fill-hover, #000); }
+.pbe-builder-danger { margin-right: auto; }
+.pbe-builder .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }

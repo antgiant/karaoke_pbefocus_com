@@ -317,6 +317,10 @@ details.panel:not([open]) h2 {
   margin-bottom: 1rem;
 }
 
+.block-toolbar { align-items: center; }
+.block-status { flex-basis: 100%; margin: 0; font-size: 0.9rem; }
+.block-status:empty { display: none; }
+
 .book-list {
   display: flex;
   flex-direction: column;

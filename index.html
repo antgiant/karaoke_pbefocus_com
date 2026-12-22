@@ -6,6 +6,7 @@
     <meta name="pbe-site" content="karaoke">
     <title>PBE Karaoke</title>
     <link rel="stylesheet" href="assets/css/styles.css" />
+    <link rel="stylesheet" href="assets/css/pbe-builders.css" />
     <link rel="stylesheet" href="assets/css/brand.css" />
     <link rel="manifest" href="manifest.json" />
     <link rel="icon" href="favicon.ico" sizes="48x48" />
@@ -148,6 +149,13 @@
           <div class="selection-toolbar">
             <button id="selectAllBtn" type="button" class="btn secondary">Select All</button>
             <button id="selectNoneBtn" type="button" class="btn secondary">Clear</button>
+          </div>
+          <div class="selection-toolbar block-toolbar">
+            <label for="blockPick">Blocks</label>
+            <select id="blockPick" disabled><option value="">Looking for your blocks…</option></select>
+            <button type="button" class="btn secondary" data-block-builder="blocks" disabled>Edit blocks</button>
+            <button type="button" class="btn secondary" data-block-builder="teams" disabled>Edit teams</button>
+            <p id="blockStatus" class="block-status" role="status"></p>
           </div>
           <div id="bookTree" class="book-list"></div>
           <div class="selection-summary">

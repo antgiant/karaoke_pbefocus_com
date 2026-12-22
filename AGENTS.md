@@ -61,3 +61,14 @@ The footer shows `APP_VERSION` from `assets/js/version.js`. Don't edit it: the
 `YYYY.MM.DD-<sha>` in a follow-up commit on every push to `main`, so the footer
 identifies the exact build a deployed page is running. Pull before your next push
 to `main`, since the bot adds a commit after yours. The repo copy reads `dev`.
+
+## Shared blocks and teams
+
+`assets/js/teams/`, `assets/css/pbe-builders.css` and `assets/vendor/yjs-bundle.min.js` are **vendored
+copies** from `pbefocus.com/shared/` -- do not edit them here; change them there and run
+`node scripts/sync-teams.mjs`. They keep one team and block list on the device for every PBEfocus.com
+site, through a hidden page on pbefocus.com. `assets/js/shared-blocks.js` holds Karaoke's own rules: a
+playlist can follow a block or a person's blocks (`record.blockIds`, primary first). Its songs then follow
+the blocks when they change on any site, and any hand change to the chapters stops it following. Never
+take songs away because the list is still loading, a block is missing, or the library has no songs for
+the blocks' new chapters. Shared playlist links don't carry `blockIds`.
