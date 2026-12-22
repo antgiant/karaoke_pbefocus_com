@@ -12,8 +12,9 @@
  * the whole page without touching the layout CSS. Everything else here is the small
  * "you are here" layer: accent bar, header badge, nav dots, tinted hero, button fills.
  *
- * Accent hues (light / dark): quiz ruby, karaoke leaf green, coach amber, flashcards violet, score keeper royal blue;
- * pbefocus.com keeps the family teal. Status colors (error red, "correct" green) are
+ * Accent hues (light / dark): quiz ruby, karaoke charcoal, coach gold, flashcards violet, score keeper navy;
+ * pbefocus.com keeps the family teal. The set was picked to stay easy to tell apart with red-green
+ * color blindness (each hue differs in lightness or in its blue-to-yellow tone), in light and dark mode. Status colors (error red, "correct" green) are
  * NOT touched -- always pair them with an icon or text, never hue alone.
  */
 
@@ -28,28 +29,28 @@ html[data-site="quiz"], [data-tool="quiz"] {
   --brand-fill: #8a0f31; --brand-fill-hover: #5e0a22;
 }
 html[data-site="karaoke"], [data-tool="karaoke"] {
-  --teal: #4a7c10; --teal-dark: #3b6409; --navy: #284506;
-  --teal-soft: #e3efd2; --teal-wash: #f3f8ea; --line: #c3d8a6;
-  --brand-bar: #4a7c10; --brand-dot: #4a7c10;
-  --brand-fill: #3b6409; --brand-fill-hover: #284506;
+  --teal: #1f2937; --teal-dark: #111827; --navy: #030712;
+  --teal-soft: #e5e7eb; --teal-wash: #f3f4f6; --line: #cbd0d8;
+  --brand-bar: #1f2937; --brand-dot: #1f2937;
+  --brand-fill: #1f2937; --brand-fill-hover: #111827;
 }
 html[data-site="coach"], [data-tool="coach"] {
-  --teal: #a85500; --teal-dark: #8a4500; --navy: #5c2e00;
-  --teal-soft: #fbe6cc; --teal-wash: #fef6ec; --line: #e8c9a0;
-  --brand-bar: #a85500; --brand-dot: #a85500;
-  --brand-fill: #8a4500; --brand-fill-hover: #5c2e00;
+  --teal: #a16207; --teal-dark: #854d0e; --navy: #5c3508;
+  --teal-soft: #f8ecd0; --teal-wash: #fdf8ec; --line: #e5cf98;
+  --brand-bar: #a16207; --brand-dot: #a16207;
+  --brand-fill: #854d0e; --brand-fill-hover: #5c3508;
 }
 html[data-site="flashcards"], [data-tool="flashcards"] {
-  --teal: #6b3fc4; --teal-dark: #55309c; --navy: #34195f;
-  --teal-soft: #e8defa; --teal-wash: #f6f2fd; --line: #cfbff0;
-  --brand-bar: #6b3fc4; --brand-dot: #6b3fc4;
-  --brand-fill: #55309c; --brand-fill-hover: #34195f;
+  --teal: #7c3aed; --teal-dark: #6d28d9; --navy: #4c1d95;
+  --teal-soft: #ece3fd; --teal-wash: #f7f3fe; --line: #d2c0f7;
+  --brand-bar: #7c3aed; --brand-dot: #7c3aed;
+  --brand-fill: #6d28d9; --brand-fill-hover: #4c1d95;
 }
 html[data-site="scores"], [data-tool="scores"] {
-  --teal: #3447c9; --teal-dark: #2a3aa3; --navy: #1c2873;
-  --teal-soft: #dde2f8; --teal-wash: #f1f3fd; --line: #bcc4ee;
-  --brand-bar: #3447c9; --brand-dot: #3447c9;
-  --brand-fill: #2a3aa3; --brand-fill-hover: #1c2873;
+  --teal: #1e3a8a; --teal-dark: #172e6e; --navy: #0f1f4d;
+  --teal-soft: #dde3f5; --teal-wash: #f1f4fb; --line: #b9c3e3;
+  --brand-bar: #1e3a8a; --brand-dot: #1e3a8a;
+  --brand-fill: #1e3a8a; --brand-fill-hover: #0f1f4d;
 }
 
 /* ---- tokens: dark ---------------------------------------------------------- */
@@ -62,28 +63,28 @@ html[data-site="scores"], [data-tool="scores"] {
     --brand-fill: #b01c4d; --brand-fill-hover: #c8315f;
   }
   html[data-site="karaoke"], [data-tool="karaoke"] {
-    --teal: #a3d94a; --teal-dark: #84b82c; --navy: #5f8a1b;
-    --teal-soft: #1b2a0c; --teal-wash: #131f08; --line: #3d5424;
-    --brand-bar: #84b82c; --brand-dot: #a3d94a;
-    --brand-fill: #4a7c10; --brand-fill-hover: #3b6409;
+    --teal: #f3f4f6; --teal-dark: #d1d5db; --navy: #9ca3af;
+    --teal-soft: #1c2027; --teal-wash: #14171c; --line: #3a414d;
+    --brand-bar: #d1d5db; --brand-dot: #f3f4f6;
+    --brand-fill: #374151; --brand-fill-hover: #4b5563;
   }
   html[data-site="coach"], [data-tool="coach"] {
-    --teal: #ffb35c; --teal-dark: #e8923a; --navy: #b86a1a;
-    --teal-soft: #2e1c0a; --teal-wash: #21140a; --line: #5a3b1c;
-    --brand-bar: #e8923a; --brand-dot: #ffb35c;
-    --brand-fill: #9a4d00; --brand-fill-hover: #b35f0a;
+    --teal: #ec9c13; --teal-dark: #d18708; --navy: #a86a06;
+    --teal-soft: #2b1e08; --teal-wash: #1f1606; --line: #5c4218;
+    --brand-bar: #d18708; --brand-dot: #ec9c13;
+    --brand-fill: #854d0e; --brand-fill-hover: #a16207;
   }
   html[data-site="flashcards"], [data-tool="flashcards"] {
-    --teal: #c0a5ff; --teal-dark: #a583f0; --navy: #8a63d6;
+    --teal: #8d5cff; --teal-dark: #7a45f5; --navy: #6430d9;
     --teal-soft: #1e1236; --teal-wash: #160d29; --line: #432a73;
-    --brand-bar: #a583f0; --brand-dot: #c0a5ff;
-    --brand-fill: #5c35b0; --brand-fill-hover: #7048cc;
+    --brand-bar: #7a45f5; --brand-dot: #8d5cff;
+    --brand-fill: #6d28d9; --brand-fill-hover: #7c3aed;
   }
   html[data-site="scores"], [data-tool="scores"] {
-    --teal: #8c9dff; --teal-dark: #6a80ff; --navy: #4a5fd6;
-    --teal-soft: #161c3d; --teal-wash: #10152e; --line: #31397a;
-    --brand-bar: #6a80ff; --brand-dot: #8c9dff;
-    --brand-fill: #3447c9; --brand-fill-hover: #4259e0;
+    --teal: #52b7ff; --teal-dark: #2f9be8; --navy: #1f7cc4;
+    --teal-soft: #0f1f33; --teal-wash: #0b1726; --line: #23466b;
+    --brand-bar: #2f9be8; --brand-dot: #52b7ff;
+    --brand-fill: #1e3a8a; --brand-fill-hover: #2a4aa8;
   }
 }
 
@@ -177,17 +178,17 @@ html[data-site] .site-header {
 }
 [data-site-id="pbefocus"] { --dot: #0f6370; }
 [data-site-id="quiz"]     { --dot: #a3123a; }
-[data-site-id="karaoke"]  { --dot: #4a7c10; }
-[data-site-id="coach"]    { --dot: #a85500; }
-[data-site-id="flashcards"] { --dot: #6b3fc4; }
-[data-site-id="scores"]   { --dot: #3447c9; }
+[data-site-id="karaoke"]  { --dot: #1f2937; }
+[data-site-id="coach"]    { --dot: #a16207; }
+[data-site-id="flashcards"] { --dot: #7c3aed; }
+[data-site-id="scores"]   { --dot: #1e3a8a; }
 @media (prefers-color-scheme: dark) {
   [data-site-id="pbefocus"] { --dot: #63c7cf; }
   [data-site-id="quiz"]     { --dot: #ff8fab; }
-  [data-site-id="karaoke"]  { --dot: #a3d94a; }
-  [data-site-id="coach"]    { --dot: #ffb35c; }
-  [data-site-id="flashcards"] { --dot: #c0a5ff; }
-  [data-site-id="scores"]   { --dot: #8c9dff; }
+  [data-site-id="karaoke"]  { --dot: #f3f4f6; }
+  [data-site-id="coach"]    { --dot: #ec9c13; }
+  [data-site-id="flashcards"] { --dot: #8d5cff; }
+  [data-site-id="scores"]   { --dot: #52b7ff; }
 }
 
 /* Active nav pill follows the accent (was a hard-coded teal). */
