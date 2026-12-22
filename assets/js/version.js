@@ -3,7 +3,7 @@
 // .github/workflows/stamp-version.yml on every push to main -- never edit by
 // hand. "dev" in the footer therefore means a local checkout, or a deploy the
 // workflow hasn't stamped yet.
-export const APP_VERSION = "2026.12.22-58c746d";
+export const APP_VERSION = "2026.12.22-20ebc80";
 
 const el = document.getElementById("appVersion");
 if (el) {
