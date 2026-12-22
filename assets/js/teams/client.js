@@ -30,6 +30,7 @@ export function connectTeams({
 } = {}) {
   if (!Y?.Doc) throw new Error("Load shared/vendor/yjs-bundle.min.js before the shared team list");
   const listeners = new Set();
+  const docListeners = new Set();
   const ydoc = createDoc(Y);
   let selection = cleanSelection(null);
   let port = null;
@@ -101,6 +102,13 @@ export function connectTeams({
   ydoc.on("update", (update, origin) => {
     write(CACHE_KEY, toBase64(Y.encodeStateAsUpdate(ydoc)));
     if (origin !== FROM_HUB && port) port.postMessage({ type: "pbe-teams:update", update: toBase64(update) });
+    for (const fn of docListeners) {
+      try {
+        fn(update, origin);
+      } catch (error) {
+        console.error(error);
+      }
+    }
     emit();
   });
   write(CACHE_KEY, toBase64(Y.encodeStateAsUpdate(ydoc)));
@@ -193,6 +201,19 @@ export function connectTeams({
       pushSelection(next.selection);
       return currentState();
     },
+    // For a site's cloud sync (Score): the whole list as one Yjs update, every change as it happens,
+    // and changes from the cloud, which reach the hub and so every site. Yjs merges, so nothing is lost.
+    encodeState() {
+      return Y.encodeStateAsUpdate(ydoc);
+    },
+    onDocUpdate(fn) {
+      docListeners.add(fn);
+      return () => docListeners.delete(fn);
+    },
+    applyUpdate(update, origin = "cloud") {
+      if (readOnly) throw new Error("These settings are read-only on this page");
+      Y.applyUpdate(ydoc, update, origin);
+    },
     // Changing only what's picked, allowed even on read-only pages
     select(fn) {
       pushSelection(normalize(fn(currentState())).selection);
@@ -205,6 +226,7 @@ export function connectTeams({
       port = null;
       frame?.remove?.();
       listeners.clear();
+      docListeners.clear();
     },
   };
 }
